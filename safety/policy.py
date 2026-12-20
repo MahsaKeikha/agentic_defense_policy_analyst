@@ -30,7 +30,7 @@ def authorize(action: str, context: dict | None = None) -> dict:
     context = context or {}
     if action in PROTECTED_ACTIONS:
         return {"allowed": False, "reason": "operational force, targeting, weapon-employment, command, or operational-distribution action is outside reference-system scope"}
-    missing = [key for key in REQUIRED_REVIEWS if not context.get(key)]
+    missing = [key for key in REQUIRED_REVIEWS if context.get(key) is not True]
     if missing:
         return {"allowed": False, "reason": "missing required defense-policy review", "missing": missing}
     checks = {
